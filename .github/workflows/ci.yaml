@@ -24,6 +24,9 @@ jobs:
           sudo apt-get -y install libyaml-dev python3-yaml python3-ply python3-jinja2 ninja-build clang
           git clone https://git.libcamera.org/libcamera/libcamera.git deps/libcamera --branch ${{ matrix.libcamera_version }}
           cd deps/libcamera
+          if [[ "${{ matrix.libcamera_version }}" == "v0.4.0" ]]; then
+            git cherry-pick --no-commit 91de550243121056984e5b9b693b486860655d31
+          fi
           # Use only VIMC for faster builds
           meson build -Dipas=vimc -Dpipelines=vimc
           sudo ninja -C build install

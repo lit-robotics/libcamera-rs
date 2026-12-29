@@ -17,6 +17,6 @@ doctest = false
 [dependencies]
 
 [build-dependencies]
-bindgen = "0.70"
+bindgen = "0.73"
 pkg-config = "0.3"
 cc = "1"
