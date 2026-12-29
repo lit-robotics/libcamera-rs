@@ -28,7 +28,7 @@ libc = "0.2"
 libcamera-sys = { path = "../libcamera-sys", version = "0.8.0", default-features = false }
 num_enum = "0.6.1"
 smallvec = "1.10"
-thiserror = "1.0"
+thiserror = "2"
 
 [build-dependencies]
 semver = "1.0.22"
