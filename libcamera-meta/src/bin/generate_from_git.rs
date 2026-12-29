@@ -197,7 +197,7 @@ fn main() {
                     }
                 });
 
-                let typ = val["type"].as_str().unwrap().try_into().unwrap();
+                let typ = val["type"].as_str().unwrap().parse().unwrap();
                 let description = val["description"].as_str().unwrap().to_string();
                 let size = val["size"]
                     .as_vec()

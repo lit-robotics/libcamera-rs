@@ -1,3 +1,5 @@
+use std::str::FromStr;
+
 use yaml_rust::Yaml;
 
 #[derive(Debug, Clone, Copy)]
@@ -15,10 +17,10 @@ pub enum ControlType {
     Point,
 }
 
-impl TryFrom<&str> for ControlType {
-    type Error = String;
+impl FromStr for ControlType {
+    type Err = String;
 
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
         match value {
             "bool" => Ok(ControlType::Bool),
             "uint8_t" => Ok(ControlType::Byte),
